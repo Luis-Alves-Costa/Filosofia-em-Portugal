@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matias Aires — Convergências</title>
+<style>
+:root{--bg:#f6f3dd;--mint:#dcede2;--ink:#1d1d1b;--mut:#555;--line:#666;--blue:#4f7a94;--card:#fbf9ea;--gr:#6fb386;--sa:#f2a99c;--b:#b5523b;--s:#2f6b5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b17;--mint:#26352e;--ink:#f0ecd8;--mut:#b5b19c;--line:#8a8878;--blue:#7fa8c2;--card:#2a2922;--gr:#4f9468;--sa:#c97d70;--b:#e08a72;--s:#6fc0a8}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+.w{max-width:760px;margin:0 auto;padding:14px}
+.hd{background:var(--mint);padding:16px 18px}.hd .row button{background:var(--bg)}.hd small{font:13px system-ui,sans-serif;letter-spacing:.04em;color:var(--mut);text-transform:uppercase}
+h1{margin:8px 0 2px;font-size:34px;line-height:1.05}h1 span{display:block;font-size:26px;font-weight:400}
+.dash{border-top:1px dashed var(--line);margin:12px 0}
+.pill{display:inline-block;border:1.5px solid var(--line);border-radius:20px;padding:3px 16px;font:15px system-ui,sans-serif;margin:16px 0 10px}
+.box{border:1.5px solid var(--line);padding:12px;margin-top:6px}
+.cards{display:grid;gap:10px}@media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);padding:10px 12px;font-size:15px}.card b{display:block;font-size:17px}.card i{color:var(--mut)}
+.am{font:13px system-ui,sans-serif;color:var(--blue);margin-top:6px;display:block}
+.lg{font:13px system-ui,sans-serif;color:var(--mut);margin:0 0 6px}.lg b{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin:0 3px 0 8px}
+ol{list-style:none;margin:0;padding:0}
+li button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed var(--line);padding:8px 2px;font:inherit;color:inherit;cursor:pointer}
+.n{flex:none;background:var(--blue);color:#fff;border-radius:16px;min-width:32px;text-align:center;font-size:14px;padding:1px 6px}
+.t{flex:1}.mb{flex:none;width:90px;height:10px;display:flex;border:1px solid var(--line)}.mb i{display:block;height:100%}
+.pc{font:14px system-ui,sans-serif;color:var(--mut);width:40px;text-align:right}
+.ov{position:fixed;inset:0;background:rgba(20,20,15,.6);z-index:20;display:none;padding:env(safe-area-inset-top,0px) 10px env(safe-area-inset-bottom,0px);overflow:auto}
+.ov.on{display:block}.sheet{max-width:940px;margin:18px auto;background:var(--bg);border:1.5px solid var(--line);padding:14px}
+.sheet h2{margin:0 0 4px;font-size:24px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.row button,.x{font:14px system-ui,sans-serif;border:1.5px solid var(--line);border-radius:18px;background:none;color:inherit;padding:4px 14px;cursor:pointer}.row button.on{background:var(--mint);border-width:2.5px}
+.fw{overflow-x:auto;padding:8px 2px 12px}.fan{position:relative;touch-action:manipulation;transition:height .5s}
+.f{position:absolute;left:0;top:0;background:var(--card);border:1.5px solid var(--line);border-top-width:6px;padding:10px 12px;font-size:15px;overflow:auto;transform-origin:50% 115%;transition:transform .8s cubic-bezier(.3,1.4,.5,1),width .6s,box-shadow .3s;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}@media(prefers-reduced-motion:reduce){.f,.fan{transition:none!important}}
+.f b{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:6px}
+.f.top{box-shadow:0 8px 22px rgba(0,0,0,.35)}.f small{display:block;margin-top:8px;font:12px system-ui,sans-serif;color:var(--mut)}
+.big{font-size:54px;line-height:1}.lab{font:700 14px system-ui,sans-serif;text-transform:uppercase}
+.tb{height:26px;display:flex;border:1px solid var(--line);margin:10px 0 4px}.tb i{display:flex;align-items:center;justify-content:center;font:12px system-ui,sans-serif;color:#1d1d1b}
+.m{margin:8px 0;font:14px system-ui,sans-serif}.m .k{display:flex;justify-content:space-between}.m .tr{height:8px;background:var(--card);border:1px solid var(--line)}.m .tr div{height:100%}
+.foot{font:13px/1.45 system-ui,sans-serif;color:var(--mut);margin:16px 0}
+</style></head><body><div class="w">
+<div class="hd"><small>Matias Aires · Leituras comparadas</small><h1>Convergências<span>Bernardo × Soares</span></h1><div class="dash"></div><small>Prima Iniciar, escolha o grupo e depois um conceito: abre-se o leque de citações</small><div class="row"><button id="IN">Iniciar</button></div><div id="MN" class="row" style="display:none"><button id="g_ab">Ambos</button><button id="g_b">Só Bernardo · Portugal</button><button id="g_s">Só Soares · Brasil</button></div></div>
+
+<div class="pill">Quem são</div>
+<div class="cards">
+<div class="card"><b>Matias Aires</b><i>S. Paulo 1705 – Agualva 1763</i><br>Moralista luso-brasileiro, autor das <i>Reflexões sobre a Vaidade dos Homens</i> (1752). Bacharel em Artes por Coimbra (1723); Direito em Paris.<span class="am">Almas mater: Coimbra · Paris</span></div>
+<div class="card"><b>Luís M. A. V. Bernardo</b><i>Filósofo, Lisboa</i><br>Lê Aires como filósofo do tempo: a coerência da obra nasce da experiência metafísica da temporalidade.<span class="am">Alma mater: Univ. Nova de Lisboa (doutor; docente na FCSH)</span></div>
+<div class="card"><b>Daniel Benevides Soares</b><i>Filósofo, Brasil</i><br>Lê Aires como filósofo brasileiro, a partir da matriz colonial barroca e da dupla formação, Brasil e França.<span class="am">Alma mater: UFC (doutor); docente na UEMA</span></div>
+</div>
+
+<div id="LS" style="display:none"><div class="pill" id="GT">Conceitos</div>
+<div class="box"><p class="lg"><b style="background:var(--gr)"></b>convergência entre os autores<b style="background:var(--sa)"></b>divergência</p><ol id="L"></ol></div>
+<div class="pill">Visão global</div><div class="box" id="G"></div></div>
+<p class="foot">As citações de Aires são do próprio autor (domínio público). As posições de Bernardo (2008, 2021) e de Soares (2026) são paráfrases minhas. Siglas: B21 = Bernardo 2021, B08 = Bernardo 2008, B07 = Bernardo 2007, S26 = Soares 2026. As citações de Aires vêm das passagens que Bernardo cita; as de Soares ficam por confirmar. As percentagens são estimativas interpretativas, para discutir. O PDF de Soares tem texto parcialmente ilegível: onde a leitura dele é frágil, o leque avisa.</p>
+</div>
+
+<div class="ov" id="O"><div class="sheet"><h2 id="H"></h2>
+<div class="row"><button id="R">Baralhar</button><button id="MF" class="on">Leque</button><button id="MG">Grade</button><button id="ML">Em linha</button><button id="Z">Som: sim</button><button class="x" id="X">Fechar</button></div>
+<div class="fw"><div class="fan" id="F"></div></div><div class="m" id="M"></div></div></div>
+
+<script>
+/* nome, conv, B→A, S→A, confiança Soares(1 baixa..3 alta), Aires, Bernardo, Soares */
+const C=[
+["Tempo",55,95,60,2,"estamos no mundo para ser alvos do tempo","É o eixo de toda a obra: a “ciência do tempo” explica vaidade, amor e arquitetura.","Surge como pano de fundo do pessimismo, sem ser o eixo.","ab","B21 p.292 · S26 §1"],
+["Vaidade",80,92,85,3,"Tudo no mundo é vão, por isso a vaidade é a que move os nossos passos","Força universal que preenche o vazio entre tempo e eternidade.","Vício universal, enraizado na condição humana e ligado ao pessimismo.","ab","B21 p.293-295 · S26 §1"],
+["Estoicismo",92,90,88,3,"quero deixar o mundo antes que o mundo me deixe","Neo-estoicismo da Carta: ataraxia, apatia, amor fati, cuidado de si.","Um dos quatro elementos da matriz; a Carta é exercício estoico perante a fortuna.","ab","B21 p.298-299 · S26 §1"],
+["Pessimismo",85,92,85,3,"dá fim à tragédia, corre a cortina, e desaparece","Pessimismo metafísico que, levado ao extremo, vira lucidez e humanismo.","Elemento da matriz colonial e da visão de mundo de Aires.","ab","B21 p.293 · S26 §1"],
+["Ceticismo",65,88,80,3,"O nosso pensamento não se acomoda às cousas, acomoda-se ao nosso gosto","Perspetivismo e desconstrução dos discursos que fingem realidade.","Ceticismo barroco, desconfiança perante a razão e o saber.","ab","B21 p.294-296 · S26 §1"],
+["Redenção e salvacionismo",30,85,70,2,"A Física, cuja verdade é infalível, é aquela que consta da Sagrada História","Aires não admite redenção definitiva; a saída é provisória e indecisa.","O salvacionismo, em forma de providencialismo, faz parte da sua visão de mundo.","ab","B21 p.289, 298 · S26 §1"],
+["Moralistas franceses",70,90,85,3,"um homem às avessas seria um homem perfeito","Parte de Pascal, La Bruyère e La Rochefoucauld, mas abandona a natureza decaída.","Discute a originalidade face aos moralistas; a formação francesa harmoniza-se com a colonial.","ab","B21 p.289, 291 · S26 §2"],
+["Amor e amor-próprio",60,92,60,2,"as criaturas são mais perfeitas, à proporção que são capazes de mais amor","Amor e vaidade partilham a mesma estrutura de idolatria e ficção.","Liga-se ao amor-próprio dos moralistas, tema da tradição francesa.","ab","B21 p.296-297 · S26 §2"],
+["Fortuna e retiro",85,88,85,3,"Mudamos de lugar, mas não mudamos de mundo","O retiro de Agualva é isolamento forçado e vaidade derradeira.","A Carta mostra o exercício de lidar com a fortuna e com o mundo.","ab","B21 p.291, 299 · S26 §1"],
+["Morte",78,90,0,0,"o mesmo princípio de que depende a vida resulta a morte","Vida como luta contra a morte; a arquitetura é metáfora da existência frágil.",null,"b","B08 p.464-468"],
+["Ciência e saber",0,88,0,0,"a maior parte das coisas de que o mundo se compõe, nem se podem ensinar, nem aprender","A vaidade do saber é a mais vã; só a ciência do tempo desfaz a ilusão.",null,"b","B21 p.295; B08 p.465-466"],
+["Natureza",0,92,0,0,"para obrarmos bem, não temos mais do que consultar a natureza e fazer o contrário","Natura naturans como plano de igualdade e liberdade; a arte imita a natureza.",null,"b","B21 p.297; B08 p.461"],
+["Igualdade e república",0,90,0,0,"nascem os homens iguais","Vê aqui um republicanismo contratualista avant la lettre, sem programa político desenvolvido.",null,"b","B21 p.291, 297-298"],
+["Inconstância e identidade",0,88,0,0,"vimos ao mundo para fugirmos de nós","Sempre outro de nós e dos outros: a duplicidade constitutiva.",null,"b","B21 p.292, 296"],
+["Duração dos edifícios",0,95,0,0,"Os edifícios antigos duravam mais, e resistiam algum tempo mais aos movimentos subterrâneos","O problema da arquitetura é problema de duração, logo de tempo; construir é metáfora da existência.",null,"b","B08 p.467"],
+["Experiência química e aprendizagem",0,92,0,0,"as minhas próprias experiências, e não as dos outros","As experiências, no plural, são aprendizagem da relatividade e da nova ciência.",null,"b","B07 p.131-133"],
+["Ciência dos efeitos",0,90,0,0,"A inteligência dos efeitos é-nos mais útil que a das causas","Suspender a causa e descrever o fenómeno: a nova epistemologia, ainda tímida.",null,"b","B07 p.133; B08 p.462"],
+["Terramoto e prevenção",0,90,0,0,"no caso dos terremotos, quantos perdem a vida por um minuto de menos","A catástrofe pede responsabilidade e prevenção do risco, não teodiceia.",null,"b","B07 p.129, 141"],
+["Nobreza e origem",0,85,0,0,"a vaidade da Nobreza é uma introdução supersticiosa","Crítica da genealogia, não do estado nobre; contradiz a biografia do autor.",null,"b","B21 p.288-289"],
+["Brasilidade",0,0,45,2,null,null,"Tese central: a origem paulista e a formação no Brasil colónia fazem de Aires um filósofo brasileiro.","s","S26 §1"],
+["Matriz colonial barroca",0,0,85,3,null,null,"Ceticismo, estoicismo, salvacionismo e pessimismo formam a matriz que lê a visão de mundo de Aires.","s","S26 resumo, §1"],
+["Dupla formação Brasil–França",0,0,80,2,null,null,"A formação no Brasil colónia e em França harmoniza-se e partilha elementos semelhantes.","s","S26 resumo"],
+["Forma expositiva e originalidade",0,0,80,2,null,null,"Discute a forma das reflexões e a originalidade perante Pascal e La Bruyère.","s","S26 §2"],
+["Mulatice",0,0,40,1,null,null,"Leitura muito frágil: o texto tem passagem sobre a mulatice, mas está ilegível aqui.","s","S26 §1 (a confirmar)"]];
+const lab=v=>v>=90?"Totalmente coincidente":v>=70?"Converge":v>=45?"Converge em parte":v>=20?"Diverge muito":"Quase totalmente divergente";
+const L=document.getElementById("L");let grp="ab";
+const GN={ab:"Ambos os autores",b:"Só Bernardo · Portugal",s:"Só Soares · Brasil"};
+function showList(g){grp=g;L.innerHTML="";document.getElementById("GT").textContent=GN[g];
+["ab","b","s"].forEach(k=>document.getElementById("g_"+k).classList.toggle("on",k==g));
+document.getElementById("LS").style.display="block";
+C.forEach((c,i)=>{if(c[8]!=g)return;const v=g=="ab"?c[1]:g=="b"?c[2]:c[3];const li=document.createElement("li");
+li.innerHTML=`<button><span class="n">${i+1}</span><span class="t">${c[0]}</span><span class="mb"><i style="width:${v}%;background:${g=="ab"?"var(--gr)":g=="b"?"var(--b)":"var(--s)"}"></i></span><span class="pc">${v}%</span></button>`;li.firstChild.onclick=()=>open(i);L.appendChild(li)});
+G(g)}
+let cur=0,order=[],act=0,line=false,mode="fan",cards=[];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let ac,dl,snd=true;
+function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();const mg=ac.createGain(),d=ac.createDelay(),fb=ac.createGain();d.delayTime.value=.28;fb.gain.value=.35;d.connect(fb);fb.connect(d);mg.connect(ac.destination);d.connect(mg);dl={mg,d}}if(ac.state=="suspended")ac.resume();return ac}
+function note(f,t,du,ty,v){const a=ctx(),o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+du);o.connect(g);g.connect(dl.mg);g.connect(dl.d);o.start(t);o.stop(t+du+.05)}
+const M={A:{n:[146.8,220,349.2,293.7],d:[.55,.55,.55,1],ty:"sine",v:.17},B:{n:[329.6,392,493.9,440],d:[.3,.3,.3,.7],ty:"triangle",v:.09},S:{n:[440,523.3,659.3,523.3],d:[.18,.3,.18,.5],ty:"triangle",v:.09}};
+function play(k,t0){if(!snd)return;const a=ctx();if(!a)return;let t=t0||a.currentTime+.02;
+if(k=="P"){const r=C[cur][1]>=50?1.25:1.0667;note(261.6,t,1.5,"sine",.1);note(261.6*r,t,1.5,"sine",.08);return}
+const m=M[k];m.n.forEach((f,i)=>{note(f,t,m.d[i]*2.2,m.ty,m.v);t+=m.d[i]})}
+function seq(){if(!snd)return;const a=ctx();if(!a)return;let t=a.currentTime+.05;["A",...order].forEach(k=>{play(k,t);t+=M[k].d.reduce((x,y)=>x+y,0)+.45})}
+function open(i){cur=i;mode="fan";line=false;order=C[i][8]=="ab"?shuf(["B","S"]):[C[i][8].toUpperCase()];document.getElementById("O").classList.add("on");build();seq()}
+function build(){const c=C[cur],g=c[8];document.getElementById("H").textContent=c[0];
+const nm={B:"Bernardo · Portugal",S:"Soares · Brasil"},col={B:"var(--b)",S:"var(--s)"};
+cards=[{k:"A",h:"Matias Aires",c:"var(--blue)",t:c[5]?"“"+c[5]+"”":(g=="s"?"Citação de Aires a confirmar na edição: o texto de Soares é parcialmente ilegível.":"Aires não teoriza este tema; não há citação direta."),s:"citação"}];
+order.forEach(k=>cards.push({k:k,h:nm[k],c:col[k],t:k=="B"?c[6]:c[7],s:k=="B"?"paráfrase de Bernardo · "+c[9]:(c[4]<3?"paráfrase · leitura de confiança "+(c[4]==1?"baixa":"média"):"paráfrase")+" · "+c[9]}));
+if(g=="ab")cards.push({k:"P",h:"Convergência proposta",c:c[1]>=50?"var(--gr)":"var(--sa)",p:1});
+const F=document.getElementById("F");F.innerHTML="";act=0;
+cards.forEach((d,j)=>{const e=document.createElement("div");e.className="f";e.style.borderTopColor=d.c;
+e.innerHTML=d.p?`<b>${d.h}</b><div class="big">${c[1]}%</div><div class="lab">${lab(c[1])}</div><div class="tb"><i style="width:${c[1]}%;background:var(--gr)">${c[1]>14?c[1]+"%":""}</i><i style="width:${100-c[1]}%;background:var(--sa)">${100-c[1]>14?(100-c[1])+"%":""}</i></div><small>verde: converge · salmão: diverge</small>`:`<b>${d.h}</b>${d.t}<small>${d.s}</small>`;
+e.onclick=()=>{act=j;layout();play(d.k)};d.e=e;F.appendChild(e)});
+let m="";if(g!="s")m+=`<div class="k"><span>Bernardo perto de Aires</span><b>${c[2]}%</b></div><div class="tr"><div style="width:${c[2]}%;background:var(--b)"></div></div>`;
+if(g!="b")m+=`<div class="k" style="margin-top:6px"><span>Soares perto de Aires</span><b>${c[3]}%</b></div><div class="tr"><div style="width:${c[3]}%;background:var(--s)"></div></div>`;
+document.getElementById("M").innerHTML=m;layout(true,true)}
+/* Três disposições: Leque (esvoaça ao abrir), Grade 2×2, Em linha: Soares (Brasil) | Aires | Bernardo (Portugal), convergência por baixo */
+function layout(stag,collapse){const F=document.getElementById("F"),n=cards.length;line=mode=="line";
+["MF","MG","ML"].forEach((id,i)=>document.getElementById(id).classList.toggle("on",["fan","grid","line"][i]==mode));
+const avail=F.parentNode.clientWidth-4;let W,gap=0;
+if(mode=="line"){gap=14;W=Math.min(270,Math.max(200,(avail-2*gap)/3))}
+else if(mode=="grid"){gap=-6;W=Math.min(280,(avail-gap)/2)}
+else W=Math.min(250,Math.max(180,(avail-30)*.4));
+const step=mode=="fan"?Math.min(W+10,(avail-30-W)/(n-1)):W+gap;
+const need=mode=="line"?3*W+2*gap:mode=="grid"?2*W+gap:W+step*(n-1);
+F.style.minWidth=mode=="line"?need+"px":"";
+const cw=Math.max(avail,need);
+cards.forEach(d=>{d.e.style.width=W+"px";d.e.style.height="";d.e.style.fontSize=W<210?"13.5px":"15px"});
+const H=Math.max(190,...cards.map(d=>d.e.offsetHeight));
+cards.forEach(d=>d.e.style.height=H+"px");
+const x0=(cw-need)/2,rg=14,c=(n-1)/2;
+F.style.height=(mode=="fan"?H+64:2*H+rg+8)+"px";
+const pos=cards.map((d,j)=>{const on=j==act;let x,y,r;
+if(mode=="fan"){x=x0+j*step;y=24+Math.pow(j-c,2)*9;r=(j-c)*9;if(on){y-=18;r=0}}
+else if(mode=="line"){if(d.k=="P"){x=(cw-W)/2;y=H+rg}else{x=x0+{S:0,A:1,B:2}[d.k]*step;y=0}r=0;if(on)y-=6}
+else{x=x0+(j%2)*step;y=Math.floor(j/2)*(H+rg);r=[-2,1.5,1.5,-1.5][j];if(on)y-=6}
+return `translate(${x}px,${y}px) rotate(${r}deg)`});
+if(collapse){const sx=(cw-W)/2;cards.forEach(d=>{d.e.style.transition="none";d.e.style.transform=`translate(${sx}px,${mode=="fan"?36:0}px) rotate(0deg)`});void F.offsetWidth;cards.forEach(d=>d.e.style.transition="")}
+cards.forEach((d,j)=>{d.e.style.transitionDelay=stag?(j*.07)+"s":"0s";d.e.style.transform=pos[j];d.e.style.zIndex=j==act?20:j;d.e.classList.toggle("top",j==act)})}
+function setMode(m){mode=m;layout(true);
+if(m=="line"&&snd&&ctx()){let t=ac.currentTime+.05;["S","A","B"].forEach(k=>{play(k,t);t+=M[k].d.reduce((x,y)=>x+y,0)+.45})}}
+document.getElementById("MF").onclick=()=>{mode="fan";layout(true,true)};
+document.getElementById("MG").onclick=()=>setMode("grid");
+document.getElementById("ML").onclick=()=>setMode("line");
+window.addEventListener("resize",()=>{if(document.getElementById("O").classList.contains("on"))layout()});
+document.getElementById("R").onclick=()=>{if(C[cur][8]=="ab")order=shuf(["B","S"]);build();seq()};
+document.getElementById("X").onclick=()=>document.getElementById("O").classList.remove("on");
+const Z=document.getElementById("Z");Z.onclick=()=>{snd=!snd;Z.textContent=snd?"Som: sim":"Som: não"};
+function G(g){const l=C.filter(c=>c[8]==g),k=g=="ab"?1:g=="b"?2:3,col=g=="ab"?"var(--gr)":g=="b"?"var(--b)":"var(--s)";
+const av=Math.round(l.reduce((a,c)=>a+c[k],0)/l.length);
+document.getElementById("G").innerHTML=`<p>${GN[g]}: <b>${l.length}</b> conceitos. ${g=="ab"?"Convergência média":"Proximidade média a Aires"}: <b>${av}%</b>.</p>`+[...l].sort((a,b)=>b[k]-a[k]).map(c=>`<div class="m"><div class="k"><span>${c[0]}</span><b>${c[k]}%</b></div><div class="mb" style="width:100%"><i style="width:${c[k]}%;background:${col}"></i>${g=="ab"?`<i style="width:${100-c[k]}%;background:var(--sa)"></i>`:""}</div></div>`).join("")}
+document.getElementById("IN").onclick=()=>{document.getElementById("MN").style.display="block"};
+["ab","b","s"].forEach(k=>document.getElementById("g_"+k).onclick=()=>showList(k));
+</script></body></html>
